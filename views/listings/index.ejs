@@ -1,0 +1,505 @@
+<% layout("/layouts/boilerplate") %>
+
+
+<!-- ========================================== -->
+<!-- CATEGORY FILTERS AND TAX TOGGLE            -->
+<!-- ========================================== -->
+
+<style>
+
+    #filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .filter-list {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        padding: 0.5rem 0;
+    }
+
+    .filter {
+        text-align: center;
+        opacity: 0.7;
+        flex-shrink: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .filter:hover {
+        opacity: 1;
+        cursor: pointer;
+    }
+
+    .filter i {
+        font-size: 1.3rem;
+    }
+
+    .filter p {
+        font-size: 0.8rem;
+        margin-top: 0.5rem;
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+
+
+    /* Tax Information */
+
+    .tax-info {
+        display: none;
+        font-size: 0.85rem;
+        color: #717171;
+    }
+
+
+    /* Tax Toggle Container */
+
+    .tax-toggle {
+        border: 1px solid #dddddd;
+        border-radius: 1rem;
+        min-height: 3.5rem;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+
+    .tax-toggle label {
+        font-size: 0.85rem;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .tax-toggle input {
+        cursor: pointer;
+    }
+
+    .tax-toggle .form-check-input:checked {
+        background-color: #fe424d;
+        border-color: #fe424d;
+    }
+
+    .tax-toggle .form-check-input:focus {
+        box-shadow: 0 0 0 0.2rem rgba(254, 66, 77, 0.15);
+        border-color: #fe424d;
+    }
+
+
+    /* Responsive Layout */
+
+    @media (max-width: 768px) {
+
+        #filters {
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .filter-list {
+            flex-basis: 100%;
+            gap: 1.5rem;
+        }
+
+        .tax-toggle {
+            margin-left: auto;
+            min-height: 3rem;
+            padding: 0.75rem;
+        }
+
+    }
+
+</style>
+
+
+<!-- ========================================== -->
+<!-- PROPERTY CATEGORY FILTERS                  -->
+<!-- ========================================== -->
+
+<div id="filters">
+
+    <div class="filter-list">
+
+        <!-- Trending -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-solid fa-fire"></i>
+            </div>
+
+            <p>Trending</p>
+
+        </div>
+
+
+        <!-- Rooms -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-solid fa-bed"></i>
+            </div>
+
+            <p>Rooms</p>
+
+        </div>
+
+
+        <!-- Iconic Cities -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-solid fa-mountain-city"></i>
+            </div>
+
+            <p>Iconic Cities</p>
+
+        </div>
+
+
+        <!-- Mountains -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-solid fa-mountain"></i>
+            </div>
+
+            <p>Mountains</p>
+
+        </div>
+
+
+        <!-- Castles -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-brands fa-fort-awesome"></i>
+            </div>
+
+            <p>Castles</p>
+
+        </div>
+
+
+        <!-- Amazing Pools -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-solid fa-person-swimming"></i>
+            </div>
+
+            <p>Amazing Pools</p>
+
+        </div>
+
+
+        <!-- Camping -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-solid fa-campground"></i>
+            </div>
+
+            <p>Camping</p>
+
+        </div>
+
+
+        <!-- Farms -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-solid fa-cow"></i>
+            </div>
+
+            <p>Farms</p>
+
+        </div>
+
+
+        <!-- Arctic -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-regular fa-snowflake"></i>
+            </div>
+
+            <p>Arctic</p>
+
+        </div>
+
+
+        <!-- Domes -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-solid fa-igloo"></i>
+            </div>
+
+            <p>Domes</p>
+
+        </div>
+
+
+        <!-- Boats -->
+
+        <div class="filter">
+
+            <div>
+                <i class="fa-solid fa-ship"></i>
+            </div>
+
+            <p>Boats</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ====================================== -->
+    <!-- TAX DISPLAY TOGGLE                     -->
+    <!-- ====================================== -->
+
+    <div class="tax-toggle">
+
+        <div class="form-check form-check-reverse form-switch">
+
+            <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="flexSwitchCheckDefault"
+            />
+
+            <label
+                class="form-check-label"
+                for="flexSwitchCheckDefault"
+            >
+
+                Display taxes
+
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================== -->
+<!-- ALL LISTING CARDS                          -->
+<!-- ========================================== -->
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 mt-3">
+
+    <% for (let listing of allListings) { %>
+
+        <%
+            // ==========================================
+            // LISTING IMAGE CONFIGURATION
+            // ==========================================
+
+            const defaultImage =
+                "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee";
+
+            // Support both string and object image formats
+            let imageUrl =
+                listing.image?.url ||
+                listing.image ||
+                defaultImage;
+
+            // Ensure image URL is valid
+            if (
+                typeof imageUrl !== "string" ||
+                imageUrl.trim() === ""
+            ) {
+
+                imageUrl = defaultImage;
+
+            }
+
+            // Optimize Cloudinary images for listing cards
+            if (
+                imageUrl.startsWith("https://res.cloudinary.com/") &&
+                imageUrl.includes("/image/upload/")
+            ) {
+
+                imageUrl = imageUrl.replace(
+                    "/image/upload/",
+                    "/image/upload/w_800,h_600,c_fill,q_auto,f_auto/"
+                );
+
+            }
+        %>
+
+
+        <!-- ====================================== -->
+        <!-- LISTING CARD                           -->
+        <!-- ====================================== -->
+
+        <a
+            href="/listings/<%= listing._id %>"
+            class="listing-link"
+        >
+
+            <div class="card listing-card">
+
+                <!-- Listing Image -->
+
+                <img
+                    src="<%= imageUrl %>"
+                    class="card-img-top"
+                    alt="<%= listing.title %>"
+                    style="
+                        height: 20rem;
+                        object-fit: cover;
+                    "
+                    loading="lazy"
+                    decoding="async"
+                    onerror="
+                        this.onerror = null;
+                        this.src = '<%= defaultImage %>';
+                    "
+                />
+
+
+                <!-- Image Overlay -->
+
+                <div class="card-img-overlay"></div>
+
+
+                <!-- Listing Information -->
+
+                <div class="card-body">
+
+                    <p class="card-text">
+
+                        <!-- Listing Title -->
+
+                        <b><%= listing.title %></b>
+
+                        <br />
+
+
+                        <!-- Listing Price -->
+
+                        &#8377;
+                        <%= listing.price?.toLocaleString("en-IN") ?? "N/A" %>
+                        / night
+
+
+                        <!-- Tax Information -->
+
+                        <% if (Number.isFinite(listing.price)) { %>
+
+                            <i class="tax-info">
+
+                                &nbsp; +18% demo tax
+
+                            </i>
+
+                        <% } %>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    <% } %>
+
+</div>
+
+
+<!-- ========================================== -->
+<!-- EMPTY LISTINGS MESSAGE                     -->
+<!-- ========================================== -->
+
+<% if (allListings.length === 0) { %>
+
+    <div class="text-center mt-5 mb-5">
+
+        <h4>No listings available</h4>
+
+        <p class="text-muted">
+
+            New listings will appear here
+            once they are created.
+
+        </p>
+
+        <a
+            href="/listings/new"
+            class="btn btn-dark add-btn"
+        >
+
+            Create a New Listing
+
+        </a>
+
+    </div>
+
+<% } %>
+
+
+<!-- ========================================== -->
+<!-- TAX DISPLAY FUNCTIONALITY                  -->
+<!-- ========================================== -->
+
+<script>
+
+    const taxSwitch = document.getElementById(
+        "flexSwitchCheckDefault"
+    );
+
+    const taxInfo = document.querySelectorAll(
+        ".tax-info"
+    );
+
+
+    // Display or hide tax information
+
+    function updateTaxDisplay() {
+
+        for (const info of taxInfo) {
+
+            info.style.display =
+                taxSwitch.checked ? "inline" : "none";
+
+        }
+
+    }
+
+
+    // Listen for changes to the tax switch
+
+    taxSwitch.addEventListener(
+        "change",
+        updateTaxDisplay
+    );
+
+
+    // Set the initial tax display
+
+    updateTaxDisplay();
+
+</script>

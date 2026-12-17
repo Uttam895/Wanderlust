@@ -1,0 +1,175 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3">
+    <div class="col-8 offset-2">
+
+        <h3>Create a New Listing</h3>
+
+        <form
+            method="POST"
+            action="/listings"
+            novalidate
+            class="needs-validation"
+            enctype="multipart/form-data"
+        >
+
+            <!-- Title -->
+            <div class="mb-3">
+
+                <label for="title" class="form-label">
+                    Title
+                </label>
+
+                <input
+                    id="title"
+                    name="listing[title]"
+                    placeholder="Add a catchy title"
+                    type="text"
+                    class="form-control"
+                    required
+                />
+
+                <div class="valid-feedback">
+                    Title looks good!
+                </div>
+
+                <div class="invalid-feedback">
+                    Please enter a title.
+                </div>
+
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+
+                <label for="description" class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="listing[description]"
+                    class="form-control"
+                    rows="4"
+                    required
+                ></textarea>
+
+                <div class="invalid-feedback">
+                    Please enter a short description.
+                </div>
+
+            </div>
+
+            <!-- Image Upload -->
+            <div class="mb-3">
+
+                <label for="image" class="form-label">
+                    Upload Listing Image
+                </label>
+
+                <input
+                    id="image"
+                    name="listing[image]"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    class="form-control"
+                    required
+                />
+
+                <div class="form-text">
+                    Supported formats: JPG, JPEG, PNG and WEBP.
+                </div>
+
+                <div class="invalid-feedback">
+                    Please select an image.
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <!-- Price -->
+                <div class="mb-3 col-md-4">
+
+                    <label for="price" class="form-label">
+                        Price
+                    </label>
+
+                    <input
+                        id="price"
+                        name="listing[price]"
+                        placeholder="1200"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        class="form-control"
+                        required
+                    />
+
+                    <div class="invalid-feedback">
+                        Price should be valid.
+                    </div>
+
+                </div>
+
+                <!-- Country -->
+                <div class="mb-3 col-md-8">
+
+                    <label for="country" class="form-label">
+                        Country
+                    </label>
+
+                    <input
+                        id="country"
+                        name="listing[country]"
+                        placeholder="Canada"
+                        type="text"
+                        class="form-control"
+                        required
+                    />
+
+                    <div class="invalid-feedback">
+                        Country name should be valid.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Location -->
+            <div class="mb-3">
+
+                <label for="location" class="form-label">
+                    Location
+                </label>
+
+                <input
+                    id="location"
+                    name="listing[location]"
+                    placeholder="Brampton, Ontario"
+                    type="text"
+                    class="form-control"
+                    required
+                />
+
+                <div class="invalid-feedback">
+                    Location should be valid.
+                </div>
+
+            </div>
+
+            <!-- Add Button -->
+            <button
+                type="submit"
+                class="btn btn-dark add-btn mt-3"
+            >
+                Add
+            </button>
+
+        </form>
+
+        <br><br>
+
+    </div>
+</div>

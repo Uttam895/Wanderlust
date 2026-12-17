@@ -1,0 +1,383 @@
+/* Body */
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    flex: 1;
+}
+
+/* Navbar */
+
+.navbar {
+    height: 5rem;
+    background-color: white;
+}
+
+.fa-compass {
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link {
+    color: #222222 !important;
+}
+
+/* Footer */
+
+.f-info-links a {
+    text-decoration: none;
+    color: #222222;
+    margin-right: 1rem;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info-socials i {
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.f-info {
+    text-align: center;
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: space-evenly;
+}
+
+/* Listing Cards */
+
+.listing-card {
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.card-img-top {
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body {
+    padding: 0 !important;
+    padding-top: 0.5rem !important;
+}
+
+.card-text {
+    font-weight: 400;
+    color: #222222;
+}
+
+.listing-link {
+    text-decoration: none;
+}
+
+/* Card Hover Effect */
+
+.card-img-overlay {
+    opacity: 0;
+    border-radius: 1rem;
+    transition: opacity 0.2s ease;
+}
+
+.card-img-overlay:hover {
+    opacity: 0.2;
+    background-color: white;
+}
+
+/* New Listing Page */
+
+.add-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* Edit Page */
+
+.edit-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* Show Listing Page */
+
+.show-img {
+    height: 30vh !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    border-radius: 1rem !important;
+}
+
+.show-card {
+    border: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-bottom: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.show-card .card-body {
+    padding: 0 !important;
+    padding-top: 0.25rem !important;
+}
+
+.show-card .card-text {
+    margin-bottom: 0 !important;
+    line-height: 1.5;
+    color: #222222;
+}
+
+/* Show Page Buttons */
+
+.btns {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+}
+
+.btns form {
+    margin: 0;
+}
+
+.btns .edit-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+    min-width: 110px;
+    color: white !important;
+}
+
+.btns .btn-dark {
+    border-radius: 0.375rem;
+}
+
+/* Responsive Show Page */
+
+@media (max-width: 768px) {
+    .show-img {
+        height: 30vh !important;
+    }
+
+    .btns {
+        gap: 1rem;
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+    }
+}
+
+/* ==========================================
+   LISTING CARDS
+========================================== */
+
+.listing-card {
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.listing-card .card-img-top {
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.listing-card .card-body {
+    padding: 0 !important;
+}
+
+.listing-card .card-text {
+    font-weight: 400 !important;
+}
+
+.listing-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* ==========================================
+   SHOW PAGE
+========================================== */
+
+.show-img {
+    height: 40vh;
+    object-fit: cover;
+}
+
+.show-card {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.show-card .card-body {
+    padding-top: 1rem !important;
+}
+
+
+/* ==========================================
+   EDIT AND DELETE BUTTONS
+========================================== */
+
+.btns {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.edit-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+
+/* ==========================================
+   REVIEW CARDS
+========================================== */
+
+.review-card {
+    border: 1px solid #dddddd !important;
+    border-radius: 12px !important;
+    background-color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.review-card .card-body {
+    padding: 1.25rem !important;
+}
+
+.review-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.review-card .card-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.review-card .btn {
+    margin-top: 0.5rem;
+}
+
+
+/* ==========================================
+   REVIEW STARS
+========================================== */
+
+.review-stars {
+    color: #f5a623;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+}
+
+.empty-star {
+    color: #b5b5b5;
+}
+
+.rating-number {
+    font-size: 0.9rem;
+    color: #555555;
+    letter-spacing: 0;
+    margin-left: 8px;
+}
+
+
+/* ==========================================
+   REVIEW FORM
+========================================== */
+
+.form-range {
+    cursor: pointer;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+#ratingValue {
+    color: #fe424d;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    .show-img {
+        height: 30vh;
+    }
+
+    .review-card {
+        margin-bottom: 0.5rem;
+    }
+
+    .btns {
+        gap: 0.75rem;
+    }
+
+}
+
+/* ==========================================
+   MAPBOX MAP STYLING
+   ========================================== */
+
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid #dddddd;
+}
+
+.map-section {
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+}
+
+.map-section h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Mapbox Popup */
+
+.mapboxgl-popup-content {
+    border-radius: 0.75rem;
+    padding: 12px 16px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Responsive Map */
+
+@media (max-width: 768px) {
+
+    #map {
+        height: 300px;
+    }
+
+}

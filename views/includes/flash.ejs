@@ -1,0 +1,56 @@
+<!-- Success Flash Messages -->
+
+<% if (typeof success !== "undefined" && success.length > 0) { %>
+
+    <% for (let message of success) { %>
+
+        <div
+            class="alert alert-success alert-dismissible fade show col-12 col-md-8 offset-md-2 mt-3"
+            role="alert"
+        >
+
+            <i class="fa-solid fa-circle-check me-2"></i>
+
+            <strong><%= message %></strong>
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"
+            ></button>
+
+        </div>
+
+    <% } %>
+
+<% } %>
+
+
+<!-- Error Flash Messages -->
+
+<% if (typeof error !== "undefined" && error.length > 0) { %>
+
+    <% for (let message of error) { %>
+
+        <div
+            class="alert alert-danger alert-dismissible fade show col-12 col-md-8 offset-md-2 mt-3"
+            role="alert"
+        >
+
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+            <strong><%= message %></strong>
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"
+            ></button>
+
+        </div>
+
+    <% } %>
+
+<% } %>

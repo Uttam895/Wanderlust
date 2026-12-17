@@ -1,0 +1,384 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3">
+    <div class="col-8 offset-2">
+
+        <h3>Edit your Listing</h3>
+
+        <form
+            method="POST"
+            action="/listings/<%= listing._id %>?_method=PUT"
+            novalidate
+            class="needs-validation"
+            enctype="multipart/form-data"
+        >
+
+            <!-- Title -->
+            <div class="mb-3">
+
+                <label for="title" class="form-label">
+                    Title
+                </label>
+
+                <input
+                    id="title"
+                    name="listing[title]"
+                    value="<%= listing.title %>"
+                    type="text"
+                    class="form-control"
+                    required
+                />
+
+                <div class="valid-feedback">
+                    Title looks good!
+                </div>
+
+                <div class="invalid-feedback">
+                    Please enter a title.
+                </div>
+
+            </div>
+
+
+            <!-- Description -->
+            <div class="mb-3">
+
+                <label for="description" class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="listing[description]"
+                    class="form-control"
+                    rows="4"
+                    required
+                ><%= listing.description %></textarea>
+
+                <div class="invalid-feedback">
+                    Please enter a short description.
+                </div>
+
+            </div>
+
+
+            <!-- ====================================== -->
+            <!-- OPTIMIZED CURRENT LISTING IMAGE        -->
+            <!-- ====================================== -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Current Listing Image
+                </label>
+
+                <div>
+
+                    <img
+                        src="<%= originalImageUrl %>"
+                        alt="Current listing image"
+                        class="img-fluid rounded"
+                        style="
+                            width: 300px;
+                            height: 200px;
+                            object-fit: cover;
+                        "
+                    />
+
+                </div>
+
+            </div>
+
+
+            <!-- ====================================== -->
+            <!-- UPLOAD REPLACEMENT IMAGE               -->
+            <!-- ====================================== -->
+
+            <div class="mb-3">
+
+                <label for="image" class="form-label">
+                    Upload New Image
+                </label>
+
+                <input
+                    id="image"
+                    name="listing[image]"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    class="form-control"
+                />
+
+                <div class="form-text">
+
+                    Leave this field empty to keep
+                    your existing image.
+
+                </div>
+
+                <div class="form-text">
+
+                    Supported formats: JPG, JPEG, PNG
+                    and WEBP. Maximum size: 5 MB.
+
+                </div>
+
+                <div class="invalid-feedback">
+
+                    Please select a valid image
+                    smaller than or equal to 5 MB.
+
+                </div>
+
+            </div>
+
+
+            <!-- ====================================== -->
+            <!-- NEW IMAGE PREVIEW                      -->
+            <!-- ====================================== -->
+
+            <div
+                id="previewContainer"
+                class="mb-3 d-none"
+            >
+
+                <label class="form-label">
+                    New Image Preview
+                </label>
+
+                <div>
+
+                    <img
+                        id="imagePreview"
+                        alt="New listing image preview"
+                        class="img-fluid rounded"
+                        style="
+                            width: 300px;
+                            height: 200px;
+                            object-fit: cover;
+                        "
+                    />
+
+                </div>
+
+            </div>
+
+
+            <div class="row">
+
+                <!-- Price -->
+                <div class="mb-3 col-md-4">
+
+                    <label for="price" class="form-label">
+                        Price
+                    </label>
+
+                    <input
+                        id="price"
+                        name="listing[price]"
+                        value="<%= listing.price %>"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        class="form-control"
+                        required
+                    />
+
+                    <div class="invalid-feedback">
+                        Price should be valid.
+                    </div>
+
+                </div>
+
+
+                <!-- Country -->
+                <div class="mb-3 col-md-8">
+
+                    <label for="country" class="form-label">
+                        Country
+                    </label>
+
+                    <input
+                        id="country"
+                        name="listing[country]"
+                        value="<%= listing.country %>"
+                        type="text"
+                        class="form-control"
+                        required
+                    />
+
+                    <div class="invalid-feedback">
+                        Country name should be valid.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Location -->
+            <div class="mb-3">
+
+                <label for="location" class="form-label">
+                    Location
+                </label>
+
+                <input
+                    id="location"
+                    name="listing[location]"
+                    value="<%= listing.location %>"
+                    type="text"
+                    class="form-control"
+                    required
+                />
+
+                <div class="invalid-feedback">
+                    Location should be valid.
+                </div>
+
+            </div>
+
+
+            <!-- Edit Button -->
+            <button
+                type="submit"
+                class="btn btn-dark edit-btn mt-3"
+            >
+                Edit
+            </button>
+
+        </form>
+
+        <br><br>
+
+    </div>
+</div>
+
+
+<!-- ====================================== -->
+<!-- IMAGE PREVIEW AND VALIDATION SCRIPT    -->
+<!-- ====================================== -->
+
+<script>
+
+    (() => {
+
+        const imageInput =
+            document.getElementById("image");
+
+        const imagePreview =
+            document.getElementById("imagePreview");
+
+        const previewContainer =
+            document.getElementById("previewContainer");
+
+        let previewURL = null;
+
+
+        // ======================================
+        // HANDLE IMAGE SELECTION
+        // ======================================
+
+        imageInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            // Clear previous validation errors
+            this.setCustomValidity("");
+
+
+            // Remove previous preview URL
+            if (previewURL) {
+
+                URL.revokeObjectURL(previewURL);
+
+                previewURL = null;
+
+            }
+
+            imagePreview.removeAttribute("src");
+
+            previewContainer.classList.add("d-none");
+
+
+            // Keep original image if no file is selected
+            if (!file) {
+
+                return;
+
+            }
+
+
+            // Supported image formats
+            const allowedTypes = [
+
+                "image/jpeg",
+
+                "image/png",
+
+                "image/webp"
+
+            ];
+
+
+            // Maximum file size: 5 MB
+            const maxSize = 5 * 1024 * 1024;
+
+
+            // Validate image type
+            if (!allowedTypes.includes(file.type)) {
+
+                this.setCustomValidity(
+                    "Only JPG, JPEG, PNG and WEBP images are allowed!"
+                );
+
+                this.reportValidity();
+
+                return;
+
+            }
+
+
+            // Validate image size
+            if (file.size > maxSize) {
+
+                this.setCustomValidity(
+                    "Image size must not exceed 5 MB!"
+                );
+
+                this.reportValidity();
+
+                return;
+
+            }
+
+
+            // Generate new image preview
+            previewURL = URL.createObjectURL(file);
+
+            imagePreview.src = previewURL;
+
+            previewContainer.classList.remove("d-none");
+
+        });
+
+
+        // ======================================
+        // PREVENT INVALID IMAGE SUBMISSION
+        // ======================================
+
+        imageInput.form.addEventListener("submit", function (event) {
+
+            if (!imageInput.checkValidity()) {
+
+                event.preventDefault();
+
+                imageInput.reportValidity();
+
+            }
+
+        });
+
+    })();
+
+</script>

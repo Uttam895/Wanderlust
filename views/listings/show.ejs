@@ -1,0 +1,615 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<%
+    // ==========================================
+    // LISTING IMAGE CONFIGURATION
+    // ==========================================
+
+    const defaultImage =
+        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee";
+
+    // Support both string and object image formats
+    let imageUrl =
+        listing.image?.url ||
+        listing.image ||
+        defaultImage;
+
+    // Handle missing or invalid image URLs
+    if (
+        typeof imageUrl !== "string" ||
+        imageUrl.trim() === ""
+    ) {
+
+        imageUrl = defaultImage;
+
+    }
+
+    // Optimize Cloudinary image for details page
+    if (
+        imageUrl.startsWith("https://res.cloudinary.com/") &&
+        imageUrl.includes("/image/upload/")
+    ) {
+
+        imageUrl = imageUrl.replace(
+            "/image/upload/",
+            "/image/upload/w_1200,c_limit,q_auto,f_auto/"
+        );
+
+    }
+
+    // ==========================================
+    // MAPBOX CONFIGURATION
+    // ==========================================
+
+    const publicMapToken =
+        process.env.MAP_TOKEN || "";
+
+    // Only expose public Mapbox access tokens
+    const mapToken =
+        publicMapToken.startsWith("pk.")
+            ? publicMapToken
+            : "";
+
+    // Temporary geocoding will be performed
+    // by map.js using the listing location
+    // and country.
+
+%>
+
+
+<div class="row mt-3">
+
+    <!-- ================================== -->
+    <!-- LISTING TITLE                      -->
+    <!-- ================================== -->
+
+    <div class="col-12 col-md-8 offset-md-2">
+
+        <h3><%= listing.title %></h3>
+
+    </div>
+
+
+    <!-- ================================== -->
+    <!-- LISTING DETAILS                    -->
+    <!-- ================================== -->
+
+    <div class="card col-12 col-md-6 offset-md-3 show-card listing-card">
+
+        <!-- Optimized Listing Image -->
+
+        <img
+            src="<%= imageUrl %>"
+            class="card-img-top show-img"
+            alt="<%= listing.title %>"
+            decoding="async"
+            onerror="
+                this.onerror = null;
+                this.src = '<%= defaultImage %>';
+            "
+        />
+
+        <div class="card-body">
+
+            <!-- Listing Owner -->
+
+            <p class="card-text">
+
+                Owned by
+
+                <i>
+                    <%= listing.owner?.username || "Unknown Owner" %>
+                </i>
+
+            </p>
+
+
+            <!-- Description -->
+
+            <p class="card-text">
+
+                <%= listing.description %>
+
+            </p>
+
+
+            <!-- Price -->
+
+            <p class="card-text">
+
+                &#8377;
+                <%= listing.price?.toLocaleString("en-IN") ?? "N/A" %>
+
+                / night
+
+            </p>
+
+
+            <!-- Location -->
+
+            <p class="card-text">
+
+                <%= listing.location %>
+
+            </p>
+
+
+            <!-- Country -->
+
+            <p class="card-text">
+
+                <%= listing.country %>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <br />
+
+
+    <!-- ================================== -->
+    <!-- LISTING OWNER AUTHORIZATION        -->
+    <!-- Only listing owner can see buttons -->
+    <!-- ================================== -->
+
+    <% if (
+        currUser &&
+        listing.owner &&
+        currUser._id.equals(listing.owner._id)
+    ) { %>
+
+        <div class="col-12 col-md-6 offset-md-3">
+
+            <div class="btns d-flex gap-3">
+
+                <!-- Edit Listing Button -->
+
+                <a
+                    href="/listings/<%= listing._id %>/edit"
+                    class="btn btn-dark edit-btn"
+                >
+                    Edit
+                </a>
+
+
+                <!-- Delete Listing Button -->
+
+                <form
+                    method="POST"
+                    action="/listings/<%= listing._id %>?_method=DELETE"
+                    onsubmit="return confirm('Are you sure you want to delete this listing?');"
+                >
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark"
+                    >
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    <% } %>
+
+
+    <!-- ================================== -->
+    <!-- REVIEW SECTION                     -->
+    <!-- ================================== -->
+
+    <div class="col-12 col-md-8 offset-md-2 mb-3">
+
+        <hr />
+
+
+        <!-- ================================== -->
+        <!-- REVIEW AUTHENTICATION              -->
+        <!-- Only logged-in users can review    -->
+        <!-- ================================== -->
+
+        <% if (currUser) { %>
+
+            <h4>Leave a Review</h4>
+
+            <form
+                action="/listings/<%= listing._id %>/reviews"
+                method="POST"
+                novalidate
+                class="needs-validation"
+            >
+
+                <!-- ================================== -->
+                <!-- INTERACTIVE STAR RATING SYSTEM     -->
+                <!-- ================================== -->
+
+                <div class="mb-3 mt-3">
+
+                    <fieldset class="starability-slot">
+
+                        <legend class="form-label">
+                            Rating
+                        </legend>
+
+
+                        <!-- Hidden Starability Input -->
+
+                        <input
+                            type="radio"
+                            id="no-rate"
+                            class="input-no-rate"
+                            name="review[rating]"
+                            value="0"
+                            disabled
+                            aria-label="No rating"
+                        />
+
+
+                        <!-- One Star: Default Rating -->
+
+                        <input
+                            type="radio"
+                            id="first-rate1"
+                            name="review[rating]"
+                            value="1"
+                            checked
+                            required
+                        />
+
+                        <label
+                            for="first-rate1"
+                            title="Terrible"
+                        >
+                            1 star
+                        </label>
+
+
+                        <!-- Two Stars -->
+
+                        <input
+                            type="radio"
+                            id="first-rate2"
+                            name="review[rating]"
+                            value="2"
+                        />
+
+                        <label
+                            for="first-rate2"
+                            title="Not good"
+                        >
+                            2 stars
+                        </label>
+
+
+                        <!-- Three Stars -->
+
+                        <input
+                            type="radio"
+                            id="first-rate3"
+                            name="review[rating]"
+                            value="3"
+                        />
+
+                        <label
+                            for="first-rate3"
+                            title="Average"
+                        >
+                            3 stars
+                        </label>
+
+
+                        <!-- Four Stars -->
+
+                        <input
+                            type="radio"
+                            id="first-rate4"
+                            name="review[rating]"
+                            value="4"
+                        />
+
+                        <label
+                            for="first-rate4"
+                            title="Very good"
+                        >
+                            4 stars
+                        </label>
+
+
+                        <!-- Five Stars -->
+
+                        <input
+                            type="radio"
+                            id="first-rate5"
+                            name="review[rating]"
+                            value="5"
+                        />
+
+                        <label
+                            for="first-rate5"
+                            title="Amazing"
+                        >
+                            5 stars
+                        </label>
+
+                    </fieldset>
+
+                </div>
+
+
+                <!-- Review Comment -->
+
+                <div class="mb-3 mt-3">
+
+                    <label
+                        for="comment"
+                        class="form-label"
+                    >
+                        Comments
+                    </label>
+
+                    <textarea
+                        name="review[comment]"
+                        id="comment"
+                        cols="30"
+                        rows="5"
+                        class="form-control"
+                        required
+                    ></textarea>
+
+                    <div class="invalid-feedback">
+
+                        Please add some comments.
+
+                    </div>
+
+                </div>
+
+
+                <!-- Submit Review -->
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-dark"
+                >
+                    Submit
+                </button>
+
+            </form>
+
+        <% } else { %>
+
+
+            <!-- Message for Visitors -->
+
+            <div class="alert alert-light border mt-3">
+
+                <p class="mb-2">
+
+                    Please log in to leave a review.
+
+                </p>
+
+                <a
+                    href="/login"
+                    class="btn btn-outline-dark btn-sm"
+                >
+                    Login
+                </a>
+
+                <a
+                    href="/signup"
+                    class="btn btn-outline-dark btn-sm"
+                >
+                    Sign Up
+                </a>
+
+            </div>
+
+        <% } %>
+
+
+        <hr />
+
+
+        <!-- ================================== -->
+        <!-- DISPLAY ALL REVIEWS                -->
+        <!-- Everyone can view reviews          -->
+        <!-- ================================== -->
+
+        <h4>All Reviews</h4>
+
+        <% if (
+            !listing.reviews ||
+            listing.reviews.length === 0
+        ) { %>
+
+            <p class="text-muted">
+
+                No reviews yet. Be the first to leave a review!
+
+            </p>
+
+        <% } else { %>
+
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+
+                <% for (let review of listing.reviews) { %>
+
+                    <div class="col">
+
+                        <div class="card h-100">
+
+                            <div class="card-body">
+
+
+                                <!-- Review Author -->
+
+                                <h5 class="card-title">
+
+                                    <%= review.author?.username
+                                        ? "@" + review.author.username
+                                        : "Unknown User" %>
+
+                                </h5>
+
+
+                                <!-- ================================== -->
+                                <!-- DISPLAY REVIEW RATING AS STARS     -->
+                                <!-- ================================== -->
+
+                                <p
+                                    class="starability-result card-text"
+                                    data-rating="<%= review.rating %>"
+                                >
+
+                                    Rated: <%= review.rating %> stars
+
+                                </p>
+
+
+                                <!-- Review Comment -->
+
+                                <p class="card-text">
+
+                                    <%= review.comment %>
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- ================================== -->
+                            <!-- REVIEW AUTHOR AUTHORIZATION        -->
+                            <!-- Only author can see Delete button  -->
+                            <!-- ================================== -->
+
+                            <% if (
+                                currUser &&
+                                review.author &&
+                                currUser._id.equals(review.author._id)
+                            ) { %>
+
+                                <form
+                                    method="POST"
+                                    action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                                    class="px-3 pb-3"
+                                    onsubmit="return confirm('Are you sure you want to delete this review?');"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-dark"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+
+    <!-- ================================== -->
+    <!-- MAPBOX LOCATION SECTION            -->
+    <!-- ================================== -->
+
+    <div class="col-12 col-md-8 offset-md-2 map-section mb-5">
+
+        <hr />
+
+        <h3 class="mt-4">
+
+            Where you'll be
+
+        </h3>
+
+
+        <!-- Listing Location -->
+
+        <p class="text-muted mb-3">
+
+            <i class="fa-solid fa-location-dot me-2"></i>
+
+            <%= listing.location %>, <%= listing.country %>
+
+        </p>
+
+
+        <!-- ================================== -->
+        <!-- MAPBOX INTERACTIVE MAP CONTAINER   -->
+        <!-- ================================== -->
+
+        <!--
+            Temporary geocoding uses the listing
+            location and country to obtain coordinates.
+
+            Coordinates are not permanently stored
+            in the MongoDB database.
+        -->
+
+        <div
+            id="map"
+            data-token="<%= mapToken %>"
+            data-title="<%= listing.title %>"
+            data-location="<%= listing.location %>"
+            data-country="<%= listing.country %>"
+            aria-label="Listing location map"
+        ></div>
+
+
+        <!-- ================================== -->
+        <!-- MAP LOADING AND STATUS INFORMATION -->
+        <!-- ================================== -->
+
+        <p
+            id="map-status"
+            class="text-muted small mt-2"
+            role="status"
+            aria-live="polite"
+        >
+
+            Loading listing location...
+
+        </p>
+
+
+        <!-- JavaScript Disabled Message -->
+
+        <noscript>
+
+            <p class="text-muted small mt-2">
+
+                Please enable JavaScript to view
+                the interactive location map.
+
+            </p>
+
+        </noscript>
+
+    </div>
+
+</div>
+
+
+<!-- ====================================== -->
+<!-- MAPBOX JAVASCRIPT                      -->
+<!-- ====================================== -->
+
+<script src="/js/map.js"></script>

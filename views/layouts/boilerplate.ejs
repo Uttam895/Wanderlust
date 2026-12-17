@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Wanderlust</title>
+
+    <!-- Bootstrap CSS -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <!-- Google Fonts -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Mapbox GL CSS -->
+
+    <link
+        href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Starability Rating CSS -->
+
+    <link rel="stylesheet" href="/css/rating.css">
+
+    <!-- Mapbox GL JavaScript -->
+
+    <script
+        src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"
+    ></script>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <%- include("../includes/navbar.ejs") %>
+
+
+    <!-- Main Content -->
+
+    <div class="container">
+
+        <!-- Global Flash Messages -->
+
+        <%- include("../includes/flash.ejs") %>
+
+
+        <!-- Page Content -->
+
+        <%- body %>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <%- include("../includes/footer.ejs") %>
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+
+    <!-- Custom JavaScript -->
+
+    <script src="/js/script.js"></script>
+
+</body>
+
+</html>
